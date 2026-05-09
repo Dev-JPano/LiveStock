@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>LiveStock | Livestock Marketplace Prototype</title>
+
+  <!-- Bootstrap 5 -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- Bootstrap Icons -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    rel="stylesheet"
+  />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg fixed-top bohol-navbar">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#home">
+        <span class="brand-icon">
+          <i class="bi bi-shop"></i>
+        </span>
+        <span><strong>LiveStock</strong></span>
+      </a>
+
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#mainNavbar"
+        aria-controls="mainNavbar"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item">
+            <a class="nav-link active" href="#home">Home</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#livestock">Livestock</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#features">Features</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#map">Map</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#dashboard">Dashboard</a>
+          </li>
+
+          <li class="nav-item ms-lg-2">
+            <button class="btn btn-outline-success btn-sm" id="openSigninBtn">
+              Sign In
+            </button>
+          </li>
+
+          <li class="nav-item">
+            <button class="btn btn-gold btn-sm" id="navAddListingBtn">
+              <i class="bi bi-plus-circle me-1"></i>
+              List Product
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <!-- HERO SECTION -->
+    <section id="home" class="hero-section section-space">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-6">
+            <span class="hero-badge">
+              <i class="bi bi-geo-alt-fill"></i>
+              Bohol's Livestock Marketplace
+            </span>
+
+            <h1 class="hero-title">
+              Find your <span>livestock</span> online
+            </h1>
+
+            <p class="hero-text">
+              LiveStock connects buyers and verified farmers across Bohol
+              through simple livestock listings, price comparison, chat, auction,
+              and nearby finder simulation.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#livestock" class="btn btn-gold btn-lg">
+                Browse Livestock
+              </a>
+
+              <button class="btn btn-outline-light btn-lg" id="heroAddListingBtn">
+                List Your Product
+              </button>
+            </div>
+
+            <div class="hero-mini-features">
+              <span><i class="bi bi-shield-check"></i> Verified Farmers</span>
+              <span><i class="bi bi-heart-pulse"></i> Health Records</span>
+              <span><i class="bi bi-chat-dots"></i> Chat & Call</span>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="hero-visual">
+              <div class="hero-main-image">
+                <img
+                  src="images/cow.jpg"
+                  alt="Cow livestock"
+                  onerror="this.src='https://placehold.co/700x500/e8f3ed/0f3d2e?text=Cow+Livestock';"
+                />
+              </div>
+
+              <div class="hero-side-images">
+                <img
+                  src="images/goat.jpg"
+                  alt="Goat livestock"
+                  onerror="this.src='https://placehold.co/350x240/f7f4ed/0f3d2e?text=Goat';"
+                />
+
+                <img
+                  src="images/pig.jpg"
+                  alt="Pig livestock"
+                  onerror="this.src='https://placehold.co/350x240/f7f4ed/0f3d2e?text=Pig';"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-stats">
+          <div>
+            <strong id="statActiveListings">0</strong>
+            <span>Active Listings</span>
+          </div>
+
+          <div>
+            <strong id="statVerifiedFarmers">0</strong>
+            <span>Verified Farmers</span>
+          </div>
+
+          <div>
+            <strong>47</strong>
+            <span>Municipalities Covered</span>
+          </div>
+
+          <div>
+            <strong id="statTotalSales">₱0</strong>
+            <span>Total Sales</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVESTOCK SECTION -->
+    <section id="livestock" class="section-space">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-label">Browse Livestock</span>
+          <h2>Featured livestock listings</h2>
+          <p>
+            Search and filter livestock items loaded from the JSON file.
+          </p>
+        </div>
+
+        <div class="listing-tools">
+          <div class="row g-2">
+            <div class="col-md-6">
+              <div class="input-group">
+                <span class="input-group-text">
+                  <i class="bi bi-search"></i>
+                </span>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="searchInput"
+                  placeholder="Search livestock, seller, or location..."
+                />
+              </div>
+            </div>
+
+            <div class="col-md-3">
+              <select class="form-select" id="categoryFilter">
+                <option value="All">All Categories</option>
+                <option value="Cattle / Cow">Cattle / Cow</option>
+                <option value="Hog / Pig">Hog / Pig</option>
+                <option value="Goat">Goat</option>
+                <option value="Carabao">Carabao</option>
+                <option value="Poultry">Poultry</option>
+                <option value="Horse">Horse</option>
+              </select>
+            </div>
+
+            <div class="col-md-3">
+              <button class="btn btn-success w-100" id="resetFilterBtn">
+                Reset Filter
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3 mt-3" id="livestockGrid">
+          <!-- Livestock cards will be rendered by script.js -->
+        </div>
+
+        <div class="empty-state d-none" id="emptyState">
+          <i class="bi bi-search"></i>
+          <h3>No livestock found</h3>
+          <p>Try another keyword or category.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section id="features" class="section-space bg-soft">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-label">New Features Added</span>
+          <h2>Simple tools for livestock trading</h2>
+          <p>
+            These features are simulated for prototype purposes using only
+            frontend actions.
+          </p>
+        </div>
+
+        <div class="row g-3" id="featureGrid">
+          <div class="col-md-6 col-lg-4">
+            <div class="feature-card">
+              <i class="bi bi-patch-check-fill"></i>
+              <h3>Verified Farmers</h3>
+              <p>Show trusted farmer profiles with ratings and verification badges.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="feature-card">
+              <i class="bi bi-clipboard2-pulse-fill"></i>
+              <h3>Health Records</h3>
+              <p>Display vaccination, age, weight, and livestock health status.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="feature-card">
+              <i class="bi bi-graph-up-arrow"></i>
+              <h3>Price Prediction</h3>
+              <p>Simulate suggested prices based on livestock category and details.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="feature-card">
+              <i class="bi bi-hammer"></i>
+              <h3>Auction System</h3>
+              <p>Let users place a fake bid and update the current bid visually.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="feature-card">
+              <i class="bi bi-chat-dots-fill"></i>
+              <h3>Chat & Call</h3>
+              <p>Open a mock chat modal and simulate buyer-seller conversation.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="feature-card">
+              <i class="bi bi-map-fill"></i>
+              <h3>Nearby Finder</h3>
+              <p>Show a simple map-like area with clickable livestock price pins.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAP SECTION -->
+    <section id="map" class="section-space bg-soft">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-label">Nearby Finder</span>
+          <h2>Map view simulation</h2>
+          <p>
+            This is a simple frontend-only map preview with clickable livestock pins.
+          </p>
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+          <div class="col-lg-8">
+            <div class="fake-map">
+              <div class="map-search">
+                <i class="bi bi-search"></i>
+                <span>Search location...</span>
+              </div>
+
+              <button class="map-pin pin-1" data-id="1">
+                ₱6,500
+              </button>
+
+              <button class="map-pin pin-2" data-id="2">
+                ₱4,800
+              </button>
+
+              <button class="map-pin pin-3" data-id="3">
+                ₱28,000
+              </button>
+
+              <button class="map-pin pin-4" data-id="4">
+                ₱350
+              </button>
+
+              <span class="map-place place-1">Tagbilaran</span>
+              <span class="map-place place-2">Buenavista</span>
+              <span class="map-place place-3">Sagbayan</span>
+              <span class="map-place place-4">Bilar</span>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="map-panel">
+              <h3>Nearby Listings</h3>
+              <p>Click a listing or map pin to view details.</p>
+
+              <div id="nearbyList">
+                <!-- Nearby list will be rendered by script.js -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DASHBOARD SECTION -->
+    <section id="dashboard" class="section-space">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-label">Dashboard Preview</span>
+          <h2>Seller and admin simulation</h2>
+          <p>
+            This section only simulates dashboard actions. Nothing is saved to a backend.
+          </p>
+        </div>
+
+        <div class="dashboard-shell">
+          <aside class="dashboard-sidebar">
+            <div class="dashboard-brand">
+              <i class="bi bi-shop"></i>
+              <span>LiveStock</span>
+            </div>
+
+            <a href="#dashboard" class="active">
+              <i class="bi bi-grid-1x2-fill"></i>
+              Dashboard
+            </a>
+
+            <a href="#livestock">
+              <i class="bi bi-card-list"></i>
+              My Listings
+            </a>
+
+            <button id="dashboardAddListingBtn">
+              <i class="bi bi-plus-circle"></i>
+              Add Livestock
+            </button>
+
+            <button id="approveFarmerBtn">
+              <i class="bi bi-patch-check"></i>
+              Approve Farmer
+            </button>
+          </aside>
+
+          <div class="dashboard-main">
+            <div class="dashboard-top">
+              <div>
+                <p>Welcome back,</p>
+                <h3>Alixa Rose Gudelosao</h3>
+                <span id="farmerStatus" class="verified-status">
+                  <i class="bi bi-patch-check-fill"></i>
+                  Pending Verification
+                </span>
+              </div>
+
+              <button class="btn btn-gold" id="topAddListingBtn">
+                <i class="bi bi-plus-circle me-1"></i>
+                Add Livestock
+              </button>
+            </div>
+
+            <div class="row g-3 dashboard-stats">
+              <div class="col-sm-6 col-lg-3">
+                <div class="dash-card">
+                  <span id="dashActiveListings">0</span>
+                  <p>Active Listings</p>
+                </div>
+              </div>
+
+              <div class="col-sm-6 col-lg-3">
+                <div class="dash-card">
+                  <span>2</span>
+                  <p>Auctions</p>
+                </div>
+              </div>
+
+              <div class="col-sm-6 col-lg-3">
+                <div class="dash-card">
+                  <span id="dashMessages">0</span>
+                  <p>Messages</p>
+                </div>
+              </div>
+
+              <div class="col-sm-6 col-lg-3">
+                <div class="dash-card">
+                  <span id="dashTotalSales">₱0</span>
+                  <p>Total Sales</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="row g-3 mt-2">
+              <div class="col-lg-7">
+                <div class="dashboard-box">
+                  <div class="box-heading">
+                    <h4>My Listings</h4>
+                    <a href="#livestock">View All</a>
+                  </div>
+
+                  <div id="dashboardListings">
+                    <!-- Dashboard listings rendered by script.js -->
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-5">
+                <div class="dashboard-box">
+                  <div class="box-heading">
+                    <h4>Recent Activity</h4>
+                  </div>
+
+                  <ul class="activity-list">
+                    <li>
+                      <i class="bi bi-chat-dots-fill"></i>
+                      <span>New message from Pedro S.</span>
+                    </li>
+
+                    <li>
+                      <i class="bi bi-eye-fill"></i>
+                      <span>Your listing was viewed 15 times.</span>
+                    </li>
+
+                    <li>
+                      <i class="bi bi-hammer"></i>
+                      <span>New bid on your auction: ₱4,800.</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <p class="mb-0">
+        © 2026 LiveStock Prototype. Static frontend simulation only.
+      </p>
+    </div>
+  </footer>
+
+  <!-- LIVESTOCK DETAILS MODAL -->
+  <div class="modal fade" id="detailsModal" tabindex="-1" aria-hidden="true" data-modal-type="details">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content bohol-modal">
+        <div class="modal-header">
+          <h5 class="modal-title" id="detailsTitle">Livestock Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body" id="detailsBody">
+          <!-- Details content rendered by script.js -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAT MODAL -->
+  <div class="modal fade" id="chatModal" tabindex="-1" aria-hidden="true" data-modal-type="chat">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content bohol-modal chat-modal">
+        <div class="modal-header">
+          <div>
+            <h5 class="modal-title" id="chatSellerName">Chat Seller</h5>
+            <small class="text-muted">Online</small>
+          </div>
+
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body">
+          <div class="chat-box" id="chatBox">
+            <!-- Chat messages rendered by script.js -->
+          </div>
+
+          <div class="chat-input">
+            <input
+              type="text"
+              class="form-control"
+              id="chatInput"
+              placeholder="Type a message..."
+            />
+
+            <button class="btn btn-success" id="sendChatBtn">
+              <i class="bi bi-send-fill"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUCTION MODAL -->
+  <div class="modal fade" id="auctionModal" tabindex="-1" aria-hidden="true" data-modal-type="auction">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content bohol-modal">
+        <div class="modal-header">
+          <h5 class="modal-title" id="auctionTitle">Auction</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body">
+          <div class="auction-summary">
+            <p>Current Bid</p>
+            <h3 id="currentBid">₱0</h3>
+            <span>
+              <i class="bi bi-clock"></i>
+              Time left: 03:45:12
+            </span>
+          </div>
+
+          <div class="bid-history">
+            <h6>Bidding History</h6>
+            <ul id="bidHistory">
+              <!-- Bid history rendered by script.js -->
+            </ul>
+          </div>
+
+          <div class="input-group mt-3">
+            <span class="input-group-text">₱</span>
+            <input
+              type="number"
+              class="form-control"
+              id="bidInput"
+              placeholder="Enter your bid"
+            />
+
+            <button class="btn btn-success" id="placeBidBtn">
+              Place Bid
+            </button>
+          </div>
+
+          <small class="text-muted d-block mt-2">
+            Prototype only: bids reset when the page reloads.
+          </small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD LISTING MODAL -->
+  <div class="modal fade" id="addListingModal" tabindex="-1" aria-hidden="true" data-modal-type="add-listing">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content bohol-modal">
+        <div class="modal-header">
+          <h5 class="modal-title">List Your Livestock</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body">
+          <form id="addListingForm">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="newName" class="form-label">Animal Name</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="newName"
+                  placeholder="Example: Large White Hog"
+                  required
+                />
+              </div>
+
+              <div class="col-md-6">
+                <label for="newCategory" class="form-label">Category</label>
+                <select class="form-select" id="newCategory" required>
+                  <option value="">Choose category</option>
+                  <option value="Cattle / Cow">Cattle / Cow</option>
+                  <option value="Hog / Pig">Hog / Pig</option>
+                  <option value="Goat">Goat</option>
+                  <option value="Carabao">Carabao</option>
+                  <option value="Poultry">Poultry</option>
+                  <option value="Horse">Horse</option>
+                </select>
+              </div>
+
+              <div class="col-md-6">
+                <label for="newBreed" class="form-label">Breed</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="newBreed"
+                  placeholder="Example: Boer Crossbred"
+                  required
+                />
+              </div>
+
+              <div class="col-md-6">
+                <label for="newPrice" class="form-label">Price</label>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="newPrice"
+                  placeholder="Example: 6500"
+                  required
+                />
+              </div>
+
+              <div class="col-md-6">
+                <label for="newLocation" class="form-label">Location</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="newLocation"
+                  placeholder="Example: Buenavista, Bohol"
+                  required
+                />
+              </div>
+
+              <div class="col-md-6">
+                <label for="newImage" class="form-label">Image URL or path</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="newImage"
+                  placeholder="Example: images/pig.jpg"
+                />
+              </div>
+
+              <div class="col-12">
+                <label for="newDescription" class="form-label">Description</label>
+                <textarea
+                  class="form-control"
+                  id="newDescription"
+                  rows="3"
+                  placeholder="Write short livestock description..."
+                  required
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="modal-actions">
+              <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                Cancel
+              </button>
+
+              <button type="submit" class="btn btn-gold">
+                Add to Prototype
+              </button>
+            </div>
+
+            <div class="alert alert-success mt-3 d-none" id="addListingAlert">
+              Livestock listing preview added successfully.
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIGN IN MODAL -->
+  <div class="modal fade" id="signinModal" tabindex="-1" aria-hidden="true" data-modal-type="signin">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content bohol-modal">
+        <div class="modal-header">
+          <h5 class="modal-title">Sign In Simulation</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body">
+          <p class="text-muted">
+            This is only a static frontend prototype. No real account login is connected.
+          </p>
+
+          <form id="signinForm">
+            <div class="mb-3">
+              <label for="signinEmail" class="form-label">Email</label>
+              <input
+                type="email"
+                class="form-control"
+                id="signinEmail"
+                placeholder="example@email.com"
+                required
+              />
+            </div>
+
+            <div class="mb-3">
+              <label for="signinPassword" class="form-label">Password</label>
+              <input
+                type="password"
+                class="form-control"
+                id="signinPassword"
+                placeholder="Enter password"
+                required
+              />
+            </div>
+
+            <button type="submit" class="btn btn-success w-100">
+              Simulate Sign In
+            </button>
+
+            <div class="alert alert-success mt-3 d-none" id="signinAlert">
+              Sign in simulated successfully.
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST MESSAGE -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div
+      id="prototypeToast"
+      class="toast"
+      role="alert"
+      aria-live="assertive"
+      aria-atomic="true"
+    >
+      <div class="toast-header">
+        <strong class="me-auto">LiveStock</strong>
+        <small>Prototype</small>
+        <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+      </div>
+
+      <div class="toast-body" id="toastMessage">
+        Action simulated.
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+
+  <!-- Custom JS -->
+  <script src="script.js"></script>
+</body>
+</html>
